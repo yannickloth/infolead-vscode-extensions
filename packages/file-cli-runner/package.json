@@ -1,0 +1,101 @@
+{
+  "name": "infolead-file-cli-runner",
+  "displayName": "InfoLead: File CLI Runner",
+  "description": "Run custom CLI commands on files selected in the file explorer",
+  "version": "0.1.0",
+  "publisher": "infolead",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:infolead.fileCliRunner.runOnSelection",
+    "onCommand:infolead.fileCliRunner.configureCommands"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "infolead.fileCliRunner.runOnSelection",
+        "title": "Run CLI Command on Selected File(s)",
+        "category": "InfoLead"
+      },
+      {
+        "command": "infolead.fileCliRunner.configureCommands",
+        "title": "Configure CLI Commands",
+        "category": "InfoLead"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "when": "resourceExtname != ''",
+          "command": "infolead.fileCliRunner.runOnSelection",
+          "group": "infolead@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "infolead.fileCliRunner.runOnSelection"
+        },
+        {
+          "command": "infolead.fileCliRunner.configureCommands"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "File CLI Runner",
+      "properties": {
+        "fileCliRunner.commands": {
+          "type": "array",
+          "default": [],
+          "description": "List of custom CLI commands to run on files",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Command name (displayed in picker)"
+              },
+              "command": {
+                "type": "string",
+                "description": "CLI command (use ${file} as placeholder for file path)"
+              },
+              "description": {
+                "type": "string",
+                "description": "Optional description"
+              }
+            },
+            "required": [
+              "name",
+              "command"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "pnpm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "pnpm run compile && pnpm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "vscode-test",
+    "package": "vsce package --out ../file-cli-runner-${version}.vsix",
+    "clean": "rm -rf out"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/vscode": "^1.96.0",
+    "@vscode/test-cli": "^0.0.10",
+    "@vscode/test-electron": "^2.4.2",
+    "eslint": "^9.18.0",
+    "typescript": "^5.7.2"
+  },
+  "dependencies": {
+    "@infolead/shared": "workspace:*"
+  }
+}
