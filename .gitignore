@@ -141,3 +141,19 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+# Local temporary files
+tmp/
+
+#Local file history
+.history/
+
+# Nix
+.direnv/
+result
+
+# VSCode extension builds
+*.vsix
+
+# Environment overrides
+.env.local
