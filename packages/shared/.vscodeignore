@@ -1,0 +1,8 @@
+.vscode/**
+.vscode-test/**
+.gitignore
+yarn.lock
+**/tsconfig.json
+**/.eslintrc.json
+**/*.map
+**/*.ts

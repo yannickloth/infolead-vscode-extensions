@@ -1,0 +1,31 @@
+{
+  "name": "@infolead/shared",
+  "version": "0.1.0",
+  "description": "Shared utilities and types for InfoLead VSCode extensions",
+  "main": "out/index.js",
+  "types": "out/index.d.ts",
+  "scripts": {
+    "compile": "tsc",
+    "watch": "tsc --watch",
+    "lint": "echo 'Linting not yet configured'",
+    "clean": "rm -rf out"
+  },
+  "keywords": [
+    "vscode",
+    "extensions",
+    "utilities"
+  ],
+  "author": "InfoLead",
+  "license": "MIT",
+  "dependencies": {
+    "vscode": "^1.96.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/vscode": "^1.96.0",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
