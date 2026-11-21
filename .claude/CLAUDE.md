@@ -186,6 +186,18 @@ pnpm --filter <plugin-name> package
 
 ---
 
+## Model Selection
+
+When spawning sub-agents or choosing a model for tasks:
+
+- **`proxy/lieutenant`** — Deep reasoning, planning, architecture decisions
+- **`proxy/sergeant`** — Mechanical tasks: checkers, formatters, build commands
+- **`proxy/warrant-officer`** — Content generation, review, writing assistance
+
+**Two hard contracts:**
+1. Local ranks (`sergeant`, `warrant-officer`) are sequential — never parallelize them.
+2. `-v` suffix models (`lieutenant-v`, `warrant-officer-v`) are vision-only — they accept images but are not general-purpose substitutes.
+
 ## Code Style and Testing
 
 ### EditorConfig Enforcement
